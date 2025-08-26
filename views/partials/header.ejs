@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scatch</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="font-['helvetica_now_display'] bg-gray-50">
+
+  <!-- Flash messages  -->
+  <%- include('messages') %>
+
+  <nav class="w-full flex justify-between items-center px-8 py-4 bg-white shadow-md">
+    <h3 class="text-2xl font-bold text-indigo-600">Scatch</h3>
+
+    <% var loggedin = typeof loggedin !== "undefined" ? loggedin : true %>
+    <% var isOwner = typeof isOwner !== "undefined" ? isOwner : false %>
+
+    <% if (loggedin) { %>
+      <div class="flex items-center gap-6">
+        <a class="text-gray-700 hover:text-indigo-600 transition" href="/shop">Shop</a>
+        <a class="text-gray-700 hover:text-indigo-600 transition" href="/cart">Cart</a>
+        <a class="text-gray-700 hover:text-indigo-600 transition" href="#">My Account</a>
+
+        <% if (isOwner) { %>
+          <a href="http://localhost:3000/owners/admin"
+            class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition flex items-center gap-2">
+            <i class="ri-add-line"></i> Add Your Products
+          </a>
+        <% } %>
+
+        <a class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition"
+          href="/users/logout">Logout</a>
+      </div>
+    <% } %>
+  </nav>
+
+  <script>
+    // Auto-hide flash messages after 3 seconds
+    setTimeout(() => {
+      const flash = document.getElementById('flash-message');
+      if (flash) {
+        flash.style.opacity = '0'; 
+        setTimeout(() => flash.remove(), 500);
+      }
+    }, 3000);
+  </script>
+</body>
+</html>
